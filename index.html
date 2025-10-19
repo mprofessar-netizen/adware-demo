@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <title>Adwar Demo — Educational</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding:20px; background:#f6f7fb; color:#222; }
+    .container{ max-width:800px; margin:0 auto; }
+    .card{ background:#fff; padding:18px; border-radius:8px; box-shadow:0 4px 10px rgba(0,0,0,0.06); margin-bottom:16px; }
+    .fake-notif{ background:#fffbea; border:1px solid #f0e68c; padding:10px; margin-bottom:8px; border-radius:6px; }
+    button{ padding:8px 12px; margin-right:8px; border-radius:6px; border:1px solid #ccc; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>moonlight — Educational Demo</h1>
+    <pजता।</p>
+
+    <div id="fake-permission" class="card">
+      <h2>Website wants to show notifications</h2>
+      <p>"ExampleSite" asks to show notifications.</p>
+      <button id="allowBtn">Allow</button>
+      <button id="denyBtn">Deny</button>
+    </div>
+
+    <div id="simulation-area">
+      <h3>Simulation Area</h3>
+      <div id="notifications"></div>
+      <button id="stopSimulation" style="display:none">Stop Simulation</button>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('allowBtn').addEventListener('click', () => {
+      startSimulation();
+      document.getElementById('fake-permission').style.display = 'none';
+    });
+    document.getElementById('denyBtn').addEventListener('click', () => {
+      alert('You denied notifications — safe choice!');
+      document.getElementById('fake-permission').style.display = 'none';
+    });
+    let simInterval = null;
+    function startSimulation(){
+      const area = document.getElementById('notifications');
+      document.getElementById('stopSimulation').style.display = 'inline-block';
+      let count = 0;
+      simInterval = setInterval(() => {
+        count++;
+        const el = document.createElement('div');
+        el.className = 'fake-notif';
+        el.textContent = `Simulated ad notification #${count}: Get offer! (safe simulation)`;
+        area.prepend(el);
+        setTimeout(()=> el.remove(), 15000);
+        if(count >= 8) { clearInterval(simInterval); }
+      }, 3500);
+    }
+    document.getElementById('stopSimulation').addEventListener('click', () => {
+      clearInterval(simInterval);
+      document.getElementById('stopSimulation').style.display = 'none';
+    });
+  </script>
+</body>
+</html>
